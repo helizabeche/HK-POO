@@ -57,7 +57,7 @@ public class Expedicao {
             int gasto = calcularGastoEnergia(ataqueGuerreiro, ataqueMestre);
 
             // Regra da magia automática antes da morte
-            if (guerreiro.getEnergia() - gasto <= 0 && ataqueGuerreiro <= ataqueMestre && guerreiro.temMagiaDisponivel()) {
+            if (guerreiro.getEnergia() - gasto <= 0 && guerreiro.temMagiaDisponivel()) {
                 int bonus = guerreiro.usarMagia(reino);
                 ataqueGuerreiro += bonus;
                 gasto = calcularGastoEnergia(ataqueGuerreiro, ataqueMestre);
