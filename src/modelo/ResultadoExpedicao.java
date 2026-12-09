@@ -2,8 +2,8 @@ package modelo;
 
 public enum ResultadoExpedicao {
     VITORIA("Vitória"),
-    DERROTA_RELIQUIAS_INSUFICIENTES("derrota por relíquias insuficientes"),
-    DERROTA_MORTE("derrota por morte do guerreiro");
+    DERROTA_RELIQUIAS_INSUFICIENTES("Derrota por relíquias insuficientes"),
+    DERROTA_MORTE("Derrota por morte do guerreiro");
 
     private final String descricao;
 

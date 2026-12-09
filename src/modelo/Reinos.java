@@ -5,6 +5,9 @@ import java.util.List;
 
 public class Reinos {
 
+    private Reinos() {
+    }
+
     // cria os 3 reinos (uma lista nova a cada chamada)
     public static List<Reino> criarTodos() {
         List<Reino> reinos = new ArrayList<>();

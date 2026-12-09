@@ -5,13 +5,13 @@ public abstract class Guerreiro {
     public static final int BONUS_AFINIDADE = 2;
     public static final int BONUS_NORMAL = 1;
 
-    private String nome;
-    private Elemento elemento;
-    private String descricao;
+    private final String nome;
+    private final Elemento elemento;
+    private final String descricao;
     private int energia;
     private boolean magiaDisponivel;
 
-    public Guerreiro(String nome, Elemento elemento, String descricao) {
+    protected Guerreiro(String nome, Elemento elemento, String descricao) {
         this.nome = nome;
         this.elemento = elemento;
         this.descricao = descricao;
@@ -19,7 +19,7 @@ public abstract class Guerreiro {
     }
 
     // volta ao estado do início da partida
-    public void reiniciar() {
+    public final void reiniciar() {
         energia = ENERGIA_INICIAL;
         magiaDisponivel = true;
     }
@@ -38,11 +38,14 @@ public abstract class Guerreiro {
 
     // gasta a magia e devolve o bônus (0 se a magia já foi usada)
     public int usarMagia(Reino reino) {
+        if (reino == null) {
+            throw new IllegalArgumentException("Reino não pode ser nulo");
+        }
         if (!magiaDisponivel) {
             return 0;
         }
-        magiaDisponivel = false;
         int bonus = calcularBonus(reino);
+        magiaDisponivel = false;
         mostrarMagia(reino, bonus);
         return bonus;
     }
@@ -51,6 +54,9 @@ public abstract class Guerreiro {
     protected abstract void mostrarMagia(Reino reino, int bonus);
 
     public void perderEnergia(int quantidade) {
+        if (quantidade < 0) {
+            throw new IllegalArgumentException("Quantidade não pode ser negativa");
+        }
         energia = energia - quantidade;
         if (energia < 0) {
             energia = 0;

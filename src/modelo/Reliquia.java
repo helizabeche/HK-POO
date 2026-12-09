@@ -1,9 +1,9 @@
 package modelo;
 
 public class Reliquia {
-    private String nome;
-    private String descricao;
-    private int valor;
+    private final String nome;
+    private final String descricao;
+    private final int valor;
 
     public Reliquia(String nome, String descricao, int valor) {
         this.nome = nome;

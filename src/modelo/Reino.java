@@ -1,10 +1,10 @@
 package modelo;
 
 public class Reino {
-    private String nome;
-    private Elemento elemento;
-    private Mestre mestre;
-    private Reliquia reliquia;
+    private final String nome;
+    private final Elemento elemento;
+    private final Mestre mestre;
+    private final Reliquia reliquia;
     private boolean visitado;
 
     public Reino(String nome, Elemento elemento, Mestre mestre, Reliquia reliquia) {
@@ -33,6 +33,11 @@ public class Reino {
 
     public boolean isVisitado() {
         return visitado;
+    }
+
+    // deixa o reino como não visitado (para uma nova expedição)
+    public void reiniciar() {
+        visitado = false;
     }
 
     public void visitar() {

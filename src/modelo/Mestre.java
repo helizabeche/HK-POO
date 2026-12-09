@@ -1,7 +1,7 @@
 package modelo;
 
 public class Mestre {
-    private String nome;
+    private final String nome;
 
     public Mestre(String nome) {
         this.nome = nome;
